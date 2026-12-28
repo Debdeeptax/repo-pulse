@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d"><title id="t">repo-pulse</title><desc id="d">Commits per month to pallets/flask in 2026, falling from 23 in January to 0 in November and December.</desc>
+<defs><pattern id="f" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#fbeaec"/></pattern><pattern id="b" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="url(#f)"/><path d="M60 0H0V60" fill="none" stroke="#f4d3d7"/></pattern><clipPath id="r"><rect width="1200" height="560" rx="14"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="1200" height="560" fill="#ffffff"/>
+<text x="60" y="84" font-family="ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace" font-size="54" font-weight="700" fill="#1b1416" letter-spacing="-1.5">repo-pulse</text>
+<text x="60" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" fill="#6a5a5e">Is this project alive? And what would it cost an AI to read it?</text>
+<text x="1140" y="78" text-anchor="end" font-family="ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace" font-size="20" fill="#1b1416">pallets/flask</text>
+<text x="1140" y="108" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#6a5a5e">commits per month, 2026</text>
+<rect y="150" width="1200" height="270" fill="url(#b)"/><path d="M0 150H1200M0 420H1200" stroke="#f4d3d7"/>
+<path d="M75.0 375H1125.0" stroke="#6a5a5e" stroke-opacity=".45"/>
+<path d="M75.0 195.0L170.5 242.0L265.9 312.4L361.4 320.2L456.8 312.4L552.3 367.2L647.7 335.9L743.2 288.9L838.6 367.2L934.1 304.6L1029.5 375.0L1125.0 375.0" fill="none" stroke="#c4213a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.0" cy="195.0" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="75.0" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Jan</text>
+<circle cx="170.5" cy="242.0" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="170.5" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Feb</text>
+<circle cx="265.9" cy="312.4" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="265.9" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Mar</text>
+<circle cx="361.4" cy="320.2" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="361.4" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Apr</text>
+<circle cx="456.8" cy="312.4" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="456.8" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">May</text>
+<circle cx="552.3" cy="367.2" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="552.3" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Jun</text>
+<circle cx="647.7" cy="335.9" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="647.7" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Jul</text>
+<circle cx="743.2" cy="288.9" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="743.2" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Aug</text>
+<circle cx="838.6" cy="367.2" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="838.6" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Sep</text>
+<circle cx="934.1" cy="304.6" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="934.1" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Oct</text>
+<circle cx="1029.5" cy="375.0" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="1029.5" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Nov</text>
+<circle cx="1125.0" cy="375.0" r="5.5" fill="#c4213a" stroke="#ffffff" stroke-width="2"/>
+<text x="1125.0" y="404" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#6a5a5e">Dec</text>
+<text x="89.0" y="191.0" text-anchor="start" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b1416">23</text>
+<text x="743.2" y="273.9" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b1416">11</text>
+<text x="934.1" y="289.6" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b1416">9</text>
+<text x="1125.0" y="360.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b1416">0</text>
+<text x="60" y="482" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1b1416">SLOWING</text><text x="60" y="512" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#6a5a5e">health status</text>
+<text x="345" y="482" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1b1416">58 days</text><text x="345" y="512" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#6a5a5e">since a person last committed</text>
+<text x="655" y="482" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1b1416">92%</text><text x="655" y="512" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#6a5a5e">of commits by one person</text>
+<text x="925" y="482" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1b1416">$0.44 to $1.10</text><text x="925" y="512" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#6a5a5e">for an AI to read it once</text>
+</g><rect x=".5" y=".5" width="1199" height="559" rx="14" fill="none" stroke="#ecd9dc"/></svg>

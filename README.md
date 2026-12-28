@@ -1,72 +1,61 @@
-# repo-pulse
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
+  <img alt="repo-pulse: commits per month to pallets/flask in 2026, falling from 23 in January to 0 in December. Status: slowing. 58 days since a person last committed. 92% of commits by one person. $0.44 to $1.10 for an AI to read it once." src="docs/hero-light.svg" width="100%">
+</picture>
 
-**Is this GitHub project alive, and what would it cost to have an AI read it?**
+[![CI](https://github.com/Debdeeptax/repo-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/Debdeeptax/repo-pulse/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-c4213a)
+[![MIT license](https://img.shields.io/badge/license-MIT-c4213a)](LICENSE)
 
-Before you depend on a library, you want to know whether it is still maintained, whether issues are ignored, and whether one person does all the work. `repo-pulse` answers those questions from the command line, and estimates the price of sending the whole codebase to three AI models.
+Before you depend on a library, you want to know three things: is anyone still working on it, are problems being ignored, and does everything rest on one person? **repo-pulse** checks any GitHub repo from your terminal. It also estimates what three AI models would charge to read the whole codebase.
 
-## Example
+[Quick start](#quick-start) · [Health report](#health-report) · [AI cost](#ai-cost) · [How it works](#how-it-works) · [Design choices](#design-choices) · [What went wrong](#what-went-wrong) · [Limits](#limits)
 
-```text
-$ repo-pulse report pallets/flask
-pallets/flask: SLOWING
-  Last human commit: 58 days ago
+## Quick start
 
-Commits per month (with 3-month average)
-  2026-08     11      5.7  ##############
-  2026-09      1      5.7  #
-  2026-10      9      7.0  ############
-  2026-11      0      3.3
-  2026-12      0      3.0
-
-Top contributors (bots excluded)
-  davidism                     83   92%
-  lkk7                          2    2%
-
-Open work (stale = no activity for 90 days)
-  Issues:             1  (0 stale)
-  Pull requests:      3  (1 stale)
-
-Watch out
-  - davidism made 92% of the commits counted.
-```
-
-```text
-$ repo-pulse cost pallets/flask
-pallets/flask: 230 text files, 1,168,086 characters
-
-Cost to read the whole repo once
-  Model                 Tokens (est.)      Cost  Fits in one request?
-  Claude Sonnet 5.6           467,234     $0.93  yes
-  GPT-6.2 Sol                 274,797     $1.10  yes
-  Gemini Helium               292,022     $0.44  yes
-```
-
-Real output from 28 December 2026, shortened to fit.
-
-## Run it
-
-Needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/Debdeeptax/repo-pulse
+cd repo-pulse
 uv sync
-uv run repo-pulse info pallets/flask
 uv run repo-pulse report pallets/flask
-uv run repo-pulse report pallets/flask --offline
-uv run repo-pulse cost pallets/flask
 ```
 
-| Command | What it does |
+| Command | What you get |
 |---|---|
-| `info` | Language, stars, open issues |
-| `report` | Downloads the history, saves it, and shows the health report |
-| `report --offline` | Shows the report again from saved data |
-| `cost` | Counts tokens and compares prices for three models |
+| `repo-pulse info owner/name` | Language, stars and open issues |
+| `repo-pulse report owner/name` | The health report, saved to SQLite |
+| `repo-pulse report owner/name --offline` | The same report from saved data |
+| `repo-pulse cost owner/name` | Token count and price for three AI models |
 
-GitHub allows few requests without a login. If you use the GitHub CLI, raise the limit for your current PowerShell window with:
+GitHub allows few requests without a login. If you use the GitHub CLI, raise the limit for your current PowerShell window:
 
 ```powershell
 $env:GITHUB_TOKEN = gh auth token
 ```
+
+## Health report
+
+<img alt="Terminal output of the health report for pallets/flask: monthly commits, top contributors, open issues and a warning that one person made 92% of commits" src="docs/report.svg" width="100%">
+
+| Status | Meaning |
+|---|---|
+| `ACTIVE` | A person committed in the last 30 days |
+| `SLOWING` | The last commit was 31 to 180 days ago |
+| `QUIET` | Nothing for more than 180 days |
+| `ARCHIVED` | The owner closed the project |
+
+## AI cost
+
+What it costs to send a whole repo to a model once, and whether it fits in a single request:
+
+| Repo | Text files | Claude Sonnet 5.6 | GPT-6.2 Sol | Gemini Helium | Fits in one request? |
+|---|--:|--:|--:|--:|---|
+| `pallets/flask` | 230 | $0.93 | $1.10 | $0.44 | Yes |
+| `astral-sh/ruff` | 8,740 | $52.33 | $29.87 | $24.53 | No, must be split |
+
+Measured on 28 December 2026. Input only, so the model's answer costs extra. These are estimates: see [Limits](#limits).
 
 ## How it works
 
@@ -81,12 +70,14 @@ flowchart LR
     R --> OUT
 ```
 
-| Status | Meaning |
+| File | Job |
 |---|---|
-| ACTIVE | A person committed in the last 30 days |
-| SLOWING | Last commit 31 to 180 days ago |
-| QUIET | Nothing for more than 180 days |
-| ARCHIVED | The owner closed the project |
+| `github.py` | Downloads data, follows pages, explains errors |
+| `db.py` | Defines the tables and saves each sync |
+| `report.py` | Runs the SQL behind the health report |
+| `cost.py` | Counts tokens and calculates prices |
+| `core.py` | Checks the repo name and picks basic facts |
+| `cli.py` | Reads commands and prints results |
 
 ## Design choices
 
@@ -115,3 +106,7 @@ uv run ruff check .
 ```
 
 The tests use fake GitHub replies, so they need no internet. GitHub Actions runs them on every push.
+
+## License
+
+[MIT](LICENSE)
