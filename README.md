@@ -2,11 +2,11 @@
 
 A command-line tool that checks the health of a GitHub repo.
 
-**Status:** in progress. The GitHub connection is built. The first command is being written.
+**Status:** in progress. The basic facts command works. The database comes next.
 
-## Planned
+## Features
 
-- [ ] Show basic facts about a repo
+- [x] Show basic facts about a repo
 - [ ] Save commits and issues in SQLite
 - [ ] Health report: activity, stale issues, top contributors
 - [ ] Estimate what it costs to feed a repo to three AI models

@@ -12,22 +12,18 @@ class RepoInfo:
 
 
 def parse_slug(text: str) -> tuple[str, str]:
-    """Split "owner/name" into ("owner", "name").
-
-    TODO(you):
-    1. Remove spaces from both ends of the text.
-    2. Split it on "/".
-    3. If there are not exactly two non-empty parts, raise ValueError with a helpful message.
-    4. Return the two parts.
-    """
-    raise NotImplementedError("Day 1: write parse_slug in src/repo_pulse/core.py")
+    """Split "owner/name" into ("owner", "name")."""
+    parts = text.strip().split("/")
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        raise ValueError("Use the format owner/name, for example pallets/flask")
+    return parts[0], parts[1]
 
 
 def summarize_repo(data: dict) -> RepoInfo:
-    """Pick the fields we need out of GitHub's JSON.
-
-    TODO(you):
-    Use the keys "full_name", "language", "stargazers_count" and "open_issues_count".
-    GitHub sends None as the language of an empty repo. Use "Unknown" in that case.
-    """
-    raise NotImplementedError("Day 1: write summarize_repo in src/repo_pulse/core.py")
+    """Pick the fields we need out of GitHub's JSON."""
+    return RepoInfo(
+        full_name=data["full_name"],
+        language=data["language"] or "Unknown",  # GitHub sends None for an empty repo
+        stars=data["stargazers_count"],
+        open_issues=data["open_issues_count"],
+    )
