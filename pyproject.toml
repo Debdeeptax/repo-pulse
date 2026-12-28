@@ -1,10 +1,13 @@
 [project]
 name = "repo-pulse"
-version = "0.1.0"
+version = "1.0.0"
 description = "Check the health of any GitHub repo, and what it would cost to feed it to an AI model."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["httpx>=0.27"]
+dependencies = [
+    "httpx>=0.27",
+    "tiktoken>=0.14.0",
+]
 
 [project.scripts]
 repo-pulse = "repo_pulse.cli:main"

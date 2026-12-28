@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from repo_pulse.github import GitHubError, fetch_repo, make_client
+from repo_pulse.github import GitHubError, fetch_commits, fetch_repo, make_client
 
 
 def client_returning(status: int, body: dict) -> httpx.Client:
@@ -28,3 +28,25 @@ def test_network_failure_is_readable():
     client = make_client(httpx.MockTransport(fail))
     with client, pytest.raises(GitHubError, match="Could not reach GitHub"):
         fetch_repo(client, "a", "b")
+
+
+def test_follows_pages_and_reports_leftovers():
+    def pages(request):
+        page = int(request.url.params.get("page", 1))
+        headers = {}
+        if page < 3:
+            headers["Link"] = (
+                f'<https://api.github.com/repos/a/b/commits?page={page + 1}>; rel="next"'
+            )
+        return httpx.Response(200, json=[{"sha": f"{page}-{n}"} for n in range(2)], headers=headers)
+
+    with make_client(httpx.MockTransport(pages)) as client:
+        everything, more = fetch_commits(client, "a/b", "2026-01-01T00:00:00Z")
+        assert (len(everything), more) == (6, False)
+        some, more = fetch_commits(client, "a/b", "2026-01-01T00:00:00Z", limit=3)
+        assert (len(some), more) == (3, True)
+
+
+def test_empty_repo_has_no_commits():
+    with client_returning(409, {"message": "Git Repository is empty."}) as client:
+        assert fetch_commits(client, "a/b", "2026-01-01T00:00:00Z") == ([], False)
